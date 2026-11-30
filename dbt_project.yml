@@ -1,6 +1,6 @@
 name: northwind_dw
 version: "1.0.0"
-profile: northwind_dw
+profile: northwind
 
 # ตำแหน่งของไฟล์แต่ละประเภท (โครงเดียวกับที่คำสั่ง dbt init สร้างให้)
 model-paths: ["models"]         # โมเดล: ไฟล์ .sql ไฟล์ละ 1 ตารางหรือ view

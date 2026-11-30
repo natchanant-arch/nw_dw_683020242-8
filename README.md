@@ -1,12 +1,16 @@
 # nw_dw_683020242-8
-# **Command Lines**
 
-- Create python env. with the name .venv
-`python3 -m venv .venv`
+## Run and validate the staging models
 
-```python
-python -m venv .venv
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
 python -m pip install -r requirements.txt
-
-print('hello World')
+python scripts/data_extract.py
+dbt debug --project-dir . --profiles-dir .
+dbt build --project-dir . --profiles-dir .
 ```
+
+`dbt build` creates the staging views and runs their data tests, including
+primary-key checks, expected row counts, source-system values, date types, and
+product transformations.

@@ -1,0 +1,25 @@
+version: 2
+
+sources:
+  - name: raw
+    description: ข้อมูล Northwind ที่โหลดจาก CSV
+    schema: raw
+    tables:
+      - name: customer
+        description: ลูกค้าจากระบบปัจจุบัน
+      - name: employees
+        description: พนักงานจากระบบปัจจุบัน
+      - name: order_details
+        description: รายการคำสั่งซื้อจากระบบปัจจุบัน
+      - name: orders
+        description: คำสั่งซื้อจากระบบปัจจุบัน
+      - name: products
+        description: สินค้าจากระบบปัจจุบัน
+      - name: shippers
+        description: บริษัทขนส่งจากระบบปัจจุบัน
+      - name: suppliers
+        description: ผู้จำหน่ายสินค้าจากระบบปัจจุบัน
+      - name: legacy_orders
+        description: คำสั่งซื้อจากระบบเดิม
+      - name: legacy_order_details
+        description: รายการคำสั่งซื้อจากระบบเดิม
