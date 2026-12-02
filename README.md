@@ -7,10 +7,10 @@
 python3 -m venv .venv
 source .venv/bin/activate
 python -m pip install -r requirements.txt
-python -m install duckdb
 python scripts/data_extract.py
 dbt debug --project-dir . --profiles-dir .
 dbt build --project-dir . --profiles-dir .
+python scripts/check_warehouse.py
 ```
 
 `dbt build` creates the staging views and runs their data tests, including
