@@ -7,7 +7,7 @@ select
     unit_price,
     cast(discount   as decimal(10, 4)) as discount,
     status_id,
-    try_cast(nullif(trim(cast(date_allocated as varchar)), '') as date) as date_allocated,
+    try_cast(nullif(cast(date_allocated as varchar), '') as date) as date_allocated,
     purchase_order_id,
     inventory_id
 from {{ source('raw', 'legacy_order_details') }}
