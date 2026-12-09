@@ -1,6 +1,6 @@
 # nw_dw_683020242-8
 
-## **Comand Line**
+## **Command Line**
 
 - Create python env. with the name .venv
 ```bash
@@ -13,6 +13,6 @@ dbt build --project-dir . --profiles-dir .
 python scripts/check_warehouse.py
 ```
 
-`dbt build` creates the staging views and runs their data tests, including
-primary-key checks, expected row counts, source-system values, date types, and
-product transformations.
+`dbt build` builds the staging views and warehouse tables, then runs their data
+tests, including key uniqueness, expected row counts, source-system values,
+date types, and product transformations.

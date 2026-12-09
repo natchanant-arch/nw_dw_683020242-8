@@ -9,7 +9,7 @@
 
 | | แหล่ง A: ระบบขายปัจจุบัน | แหล่ง B: ระบบขายเดิม |
 |---|---|---|
-| ไฟล์ | `data/raw/` 7 ไฟล์ | `data/legacy/` 2 ไฟล์ (`orders.csv`, `order_details.csv`) |
+| ไฟล์ | `raw_data/raw/` 7 ไฟล์ | `raw_data/legacy/` 2 ไฟล์ (`orders.csv`, `order_details.csv`) |
 | ช่วงเวลา | ม.ค.–มิ.ย. 2006 | ก.ค. 2003–พ.ค. 2005 |
 | ค่าของ `source_system` | `current` | `legacy` |
 

@@ -16,34 +16,34 @@ DB_PATH = ROOT / "northwind.duckdb"
 
 # คีย์ที่ต้องไม่ซ้ำและไม่ว่าง (ดูเกณฑ์ทั้งหมดใน CRITERIA.md)
 UNIQUE_KEYS = [
-    ("staging.stg_customers", "customer_id"),
-    ("staging.stg_employees", "employee_id"),
-    ("staging.stg_suppliers", "supplier_id"),
-    ("staging.stg_products", "product_id"),
-    ("staging.stg_shippers", "shipper_id"),
-    ("staging.stg_orders", "order_id"),
-    ("staging.stg_order_details", "order_detail_id"),
-    ("staging.stg_legacy_orders", "order_id"),
-    ("staging.stg_legacy_order_details", "order_detail_id"),
-    ("warehouse.dim_customer", "customer_key"),
-    ("warehouse.dim_customer", "customer_id"),
-    ("warehouse.dim_employee", "employee_key"),
-    ("warehouse.dim_employee", "employee_id"),
-    ("warehouse.dim_product", "product_key"),
-    ("warehouse.dim_product", "product_id"),
-    ("warehouse.dim_shipper", "shipper_key"),
-    ("warehouse.dim_date", "date_key"),
+    ("main_staging.stg_customers", "customer_id"),
+    ("main_staging.stg_employees", "employee_id"),
+    ("main_staging.stg_suppliers", "supplier_id"),
+    ("main_staging.stg_products", "product_id"),
+    ("main_staging.stg_shippers", "shipper_id"),
+    ("main_staging.stg_orders", "order_id"),
+    ("main_staging.stg_order_details", "order_detail_id"),
+    ("main_staging.stg_legacy_orders", "order_id"),
+    ("main_staging.stg_legacy_order_details", "order_detail_id"),
+    ("main_warehouse.dim_customer", "customer_key"),
+    ("main_warehouse.dim_customer", "customer_id"),
+    ("main_warehouse.dim_employee", "employee_key"),
+    ("main_warehouse.dim_employee", "employee_id"),
+    ("main_warehouse.dim_product", "product_key"),
+    ("main_warehouse.dim_product", "product_id"),
+    ("main_warehouse.dim_shipper", "shipper_key"),
+    ("main_warehouse.dim_date", "date_key"),
 ]
 
 # จำนวนแถวที่ควรได้เมื่อทำครบทุกขั้น
 EXPECTED = {
-    "staging.stg_customers": 29,
-    "warehouse.dim_customer": 29,
-    "warehouse.dim_employee": 9,
-    "warehouse.dim_product": 45,
-    "warehouse.dim_shipper": 4,
-    "warehouse.dim_date": 1461,
-    "warehouse.fact_sales": 2213,
+    "main_staging.stg_customers": 29,
+    "main_warehouse.dim_customer": 29,
+    "main_warehouse.dim_employee": 9,
+    "main_warehouse.dim_product": 45,
+    "main_warehouse.dim_shipper": 4,
+    "main_warehouse.dim_date": 1461,
+    "main_warehouse.fact_sales": 2213,
 }
 
 
@@ -59,8 +59,13 @@ def main() -> None:
         """
         SELECT table_schema, table_name, table_type
         FROM information_schema.tables
-        WHERE table_schema IN ('raw', 'staging', 'warehouse')
-        ORDER BY CASE table_schema WHEN 'raw' THEN 1 WHEN 'staging' THEN 2 ELSE 3 END,
+        WHERE table_schema IN ('raw', 'main_staging', 'main_warehouse')
+        ORDER BY CASE table_schema
+                     WHEN 'raw' THEN 1
+                     WHEN 'main_staging' THEN 2
+                     WHEN 'main_warehouse' THEN 3
+                     ELSE 4
+                 END,
                  table_name
         """
     ).fetchall()
@@ -99,17 +104,17 @@ def main() -> None:
     src_current = scalar(con, f"SELECT {formula} FROM raw.order_details")
     src_legacy = scalar(con, f"SELECT {formula} FROM raw.legacy_order_details")
     src = src_current + src_legacy
-    dw = scalar(con, "SELECT SUM(net_amount) FROM warehouse.fact_sales")
+    dw = scalar(con, "SELECT SUM(net_amount) FROM main_warehouse.fact_sales")
     print(f"  raw.order_details          {src_current:>14,.2f}")
     print(f"  raw.legacy_order_details   {src_legacy:>14,.2f}")
     print(f"  รวม 2 ระบบ                  {src:>14,.2f}")
-    print(f"  warehouse.fact_sales       {dw:>14,.2f}")
+    print(f"  main_warehouse.fact_sales  {dw:>14,.2f}")
     print("  " + ("ตรงกัน" if abs(src - dw) < 0.01 else "ไม่ตรงกัน — ตรวจคีย์ซ้ำใน dimension แล้วตรวจ JOIN และสูตรใน fact_sales"))
 
     print("\n4) คีย์ใน fact_sales ที่ว่าง (ควรเป็น 0 ทุกคอลัมน์)")
     keys = ["order_date_key", "customer_key", "employee_key", "product_key", "shipper_key"]
     for k in keys:
-        n = scalar(con, f"SELECT COUNT(*) FROM warehouse.fact_sales WHERE {k} IS NULL")
+        n = scalar(con, f"SELECT COUNT(*) FROM main_warehouse.fact_sales WHERE {k} IS NULL")
         print(f"  {k:<20} {n}")
 
     con.close()
