@@ -28,6 +28,19 @@ st.set_page_config(
 )
 
 st.markdown(
+    """
+    <style>
+    .stApp,
+    [data-testid="stHeader"],
+    [data-testid="stSidebar"] {
+        background-color: #FFFAFA;
+    }
+    </style>
+    """,
+    unsafe_allow_html=True,
+)
+
+st.markdown(
     "<div style='text-align:left; margin:0 0 1.5rem; padding:0'>"
     "<h2 style='font-size:42px; margin:0 0 0.25rem; color:#DDA0DD'>"
     "Hello world</h2>"
