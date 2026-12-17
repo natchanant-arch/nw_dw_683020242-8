@@ -11,6 +11,10 @@ python scripts/data_extract.py
 dbt debug --project-dir . --profiles-dir .
 dbt build --project-dir . --profiles-dir .
 python scripts/check_warehouse.py
+dbt test        # ทุกการตรวจ
+dbt test --select test_type:singular    # เฉพาะที่เขียนเองใน tests
+dbt test --select test_type:generic     # เฉพาะแบบสําเร็จรูปใน .yml
+dbt test --select fact_sales            # ทุกการตรวจที่อ้างถึง fact_sales
 ```
 
 `dbt build` builds the staging views and warehouse tables, then runs their data
